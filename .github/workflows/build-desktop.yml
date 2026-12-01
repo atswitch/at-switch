@@ -92,7 +92,7 @@ jobs:
           cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg artifacts/
           shasum -a 256 artifacts/*.dmg > artifacts/checksums.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: at-switch-macos-${{ github.run_number }}
           path: artifacts
@@ -156,7 +156,7 @@ jobs:
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash)  $($_.Name)"
           } | Out-File -FilePath artifacts\checksums.txt -Encoding utf8NoBOM
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: at-switch-windows-${{ github.run_number }}
           path: artifacts
